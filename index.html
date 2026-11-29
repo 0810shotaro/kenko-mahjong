@@ -1,91 +1,150 @@
 <!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#176b55">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="健康麻雀記録">
-<meta name="description" content="四人打ち健康麻雀の点数記録ツール">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-192.png">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b55"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="健康麻雀記録">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
 <title>健康麻雀記録</title>
 <style>
 :root{color-scheme:light dark;--bg:#f3f6f5;--card:#fff;--ink:#1d2935;--muted:#64748b;--line:#dce4e1;--accent:#176b55;--soft:#e8f3ef;--red:#b54747}
 @media(prefers-color-scheme:dark){:root{--bg:#111a1c;--card:#1d292b;--ink:#edf4f1;--muted:#a7b8b2;--line:#3b4b49;--accent:#55b99a;--soft:#263f39;--red:#f08080}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
-main{max-width:760px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 12px 40px}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}h1{font-size:23px;margin:0}.sub,.muted{font-size:12px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:11px 0}
-button,input,select,textarea{font:inherit}button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer;touch-action:manipulation}
-button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.45}
-input,select,textarea{width:100%;min-height:42px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
-label{display:block;font-size:12px;color:var(--muted)}label input,label select{margin-top:4px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:5px 0;z-index:2}
-.tabs button{flex:1;font-size:13px;padding:8px 4px;min-height:42px}.tabs .selected{background:var(--soft);border-color:var(--accent);font-weight:700}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
-.score{font-weight:700;font-variant-numeric:tabular-nums}.pill{font-size:11px;background:var(--soft);padding:3px 8px;border-radius:20px}
-.micbox{text-align:center;padding:10px}.mic{width:82px;height:82px;min-height:82px;border:0;border-radius:50%;background:var(--accent);color:white;font-size:28px}
-.mic.active{background:var(--red);animation:pulse 1.1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px #b5474725}}
-.actions{display:flex;gap:8px}.actions>*{flex:1}.hidden{display:none!important}
-.good{color:#16845c}.bad{color:var(--red)}.notice{padding:10px;border-radius:9px;background:var(--soft);font-size:13px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+main{max-width:850px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 12px 40px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}h1{font-size:22px;margin:0}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}.muted,label{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+button,input,select,textarea{font:inherit}button{min-height:42px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 11px;cursor:pointer}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.danger{color:var(--red)}button:disabled{opacity:.45}
+input,select,textarea{width:100%;min-height:40px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}label{display:block}label input,label select{margin-top:4px}
+.tabs{display:flex;gap:5px;overflow:auto;position:sticky;top:0;background:var(--bg);padding:5px 0;z-index:3}.tabs button{flex:1;white-space:nowrap;font-size:12px;padding:7px 8px}.tabs .selected{background:var(--soft);border-color:var(--accent);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.score{font-weight:700;font-variant-numeric:tabular-nums}.pill{font-size:11px;background:var(--soft);padding:3px 8px;border-radius:20px}.notice{padding:10px;border-radius:9px;background:var(--soft);font-size:12px}.actions{display:flex;gap:7px}.actions>*{flex:1}.hidden{display:none!important}.good{color:#16845c}.bad{color:var(--red)}.micbox{text-align:center;padding:8px}.mic{width:74px;height:74px;border:0;border-radius:50%;background:var(--accent);color:white;font-size:27px}.mic.active{background:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}.small{font-size:11px;color:var(--muted)}.metric{background:var(--soft);border-radius:9px;padding:10px}.metric b{display:block;font-size:20px}.sectionTitle{display:flex;justify-content:space-between;align-items:center;gap:8px}
 @media(min-width:650px){main{padding-top:24px}.card{padding:18px}}
-</style>
-</head><body><main>
-<header><div><h1>健康麻雀記録</h1><div class="sub">iPhone対応・四人打ち点数記録</div></div><span class="pill" id="status">待機中</span></header>
-<nav class="tabs"><button class="tab selected" data-page="game">対局・音声</button><button class="tab" data-page="history">履歴</button><button class="tab" data-page="settings">設定</button></nav>
+</style></head><body><main>
+<header><div><h1>健康麻雀記録</h1><div class="muted">四人打ち・対局記録と成績管理（試作版）</div></div><span class="pill" id="status">待機中</span></header>
+<nav class="tabs">
+<button class="tab selected" data-page="game">対局</button><button class="tab" data-page="results">半荘結果</button><button class="tab" data-page="stats">成績</button><button class="tab" data-page="history">履歴</button><button class="tab" data-page="settings">設定</button>
+</nav>
 <section id="page-game">
-<div class="card"><b>対局状況</b><div class="grid" style="margin-top:10px">
-<label>局<select id="hand"><option>東1局</option><option>東2局</option><option>東3局</option><option>東4局</option><option>南1局</option><option>南2局</option><option>南3局</option><option>南4局</option></select></label>
-<label>親<select id="dealer"></select></label><label>本場（音声対象外）<input id="honba" type="number" min="0" value="0"></label><label>供託リーチ棒<strong id="pot" style="display:block;padding:9px 0">0本</strong></label>
-</div></div>
-<div class="card"><b>現在の持ち点</b><div id="scores" style="margin-top:8px"></div><p class="muted">初期持ち点は各25,000点です。</p></div>
-<div class="card"><b>音声入力</b><p class="muted">マイクボタンを押して発声し、停止後に内容を確認してください。iPhoneではSafariでの動作を確認してください。</p>
-<div class="micbox"><button id="mic" class="mic">🎙</button><div id="micLabel" style="margin-top:8px">タップして発声</div></div>
-<div class="actions"><button id="stop" disabled>停止</button><button id="clear">入力クリア</button></div>
-<label style="margin-top:12px">認識された文章（編集可能）<textarea id="transcript" rows="2" placeholder="例：太郎、花子から7700"></textarea></label>
-<button id="analyze" class="primary" style="width:100%;margin-top:9px">発声内容を解析する</button><p class="muted" id="speechInfo"></p>
-<div class="notice"><b>発声例</b><br>親ツモ：「太郎、4000オール」<br>子ツモ：「花子、2000・4000」<br>ロン：「太郎、花子から7700」<br>リーチ：「太郎、リーチ1000」<br>点数移動：「太郎から花子へ2900」<br><span class="muted">満貫・一本場などは使わず、点数で申告してください。</span></div>
+<div class="card">
+<div class="sectionTitle"><h2>開催情報</h2><span class="pill" id="gameDateLabel"></span></div>
+<div class="grid"><label>開催日<input type="date" id="gameDate"></label><label>対局開始時の親<select id="startDealer"></select></label></div>
+<div class="notice" style="margin-top:9px">局・親・本場は通常の手動入力をなくし、対局中の発声・結果確認を中心に扱います。現在の局情報は記録用の目安です。</div>
 </div>
-<div class="card hidden" id="confirm"><b>反映内容の確認</b><p id="description"></p><div id="deltas"></div><p id="caution" class="muted"></p><div class="actions"><button id="commit" class="primary">確定・反映</button><button id="cancel">キャンセル</button></div></div>
-<div class="card"><b>手動操作</b><div class="actions" style="margin-top:9px"><button id="riichi">リーチ棒を預ける</button><button id="collect">供託を受け取る</button></div></div>
+<div class="card"><h2>対局状況</h2><div class="grid3">
+<div class="metric"><span class="muted">局</span><b id="handNow">東1局</b></div><div class="metric"><span class="muted">親</span><b id="dealerNow">しろおかゆ</b></div><div class="metric"><span class="muted">本場</span><b id="honbaNow">0</b></div></div>
+<div class="row"><span>供託リーチ棒</span><b id="potNow">0本</b></div>
+<h3>現在の持ち点</h3><div id="scores"></div>
+</div>
+<div class="card"><h2>音声入力</h2><p class="muted">マイクを押して発声し、停止後に内容を確認してから反映します。</p>
+<div class="micbox"><button id="mic" class="mic">🎙</button><div id="micLabel" class="muted">タップして発声</div></div>
+<div class="actions"><button id="stop" disabled>停止</button><button id="clear">入力クリア</button></div>
+<label style="margin-top:10px">認識された文章（編集可能）<textarea id="transcript" rows="2" placeholder="例：しろおかゆ、倫理から1300"></textarea></label>
+<button id="analyze" class="primary" style="width:100%;margin-top:8px">発声内容を解析する</button><p id="speechInfo" class="muted"></p>
+<div class="notice"><b>発声例</b><br>ロン：「しろおかゆ、倫理から7700」<br>親ツモ：「しろおかゆ、4000オール」<br>子ツモ：「倫理、2000・4000」<br>リーチ：「蝸牛、リーチ1000」<br>点数移動：「しろおかゆから倫理へ1300」<br>本場分を含めた実際の点数を申告してください。</div>
+</div>
+<div class="card hidden" id="confirm"><h2>反映内容の確認</h2><p id="description"></p><div id="deltas"></div><p id="caution" class="muted"></p><div class="actions"><button id="commit" class="primary">確定・反映</button><button id="cancel">キャンセル</button></div></div>
+<div class="card"><h2>流局処理</h2><p class="muted">4人のテンパイ状況を選択すると、3,000点方式のノーテン罰符を自動計算します。</p><div id="tenpaiInputs" class="grid"></div><button id="drawCalc" class="primary" style="width:100%;margin-top:9px">流局の点棒移動を確認</button></div>
+<div class="card"><h2>局進行の調整</h2><p class="muted">親の連荘・交代や本場は、発声内容を確認して必要に応じて調整します。局進行の完全自動判定は今後の実装対象です。</p>
+<div class="grid"><label>現在の局<select id="handEdit"><option>東1局</option><option>東2局</option><option>東3局</option><option>東4局</option><option>南1局</option><option>南2局</option><option>南3局</option><option>南4局</option></select></label><label>本場<input id="honbaEdit" type="number" min="0"></label><label>親<select id="dealerEdit"></select></label><label>供託本数<input id="potEdit" type="number" min="0"></label></div><button id="saveSituation" class="primary" style="width:100%;margin-top:8px">状況を調整</button></div>
 </section>
-<section id="page-history" class="hidden"><div class="card"><div class="actions"><b>点数移動履歴</b><button id="undo">直前を取り消す</button></div><div id="historyList"></div></div></section>
-<section id="page-settings" class="hidden"><div class="card"><b>プレイヤー名</b><div id="nameInputs" class="grid" style="margin-top:10px"></div><button id="saveNames" class="primary" style="width:100%;margin-top:10px">名前を反映</button></div>
-<div class="card"><b>点数設定</b><div class="grid" style="margin-top:10px"><label>初期持ち点<input id="startPoints" type="number" value="25000"></label><label>返し点<input id="returnPoints" type="number" value="30000"></label></div><button id="reset" class="primary" style="width:100%;margin-top:10px">半荘を初期化</button></div></section>
-<p class="muted">試作版。記録はこのiPhoneのブラウザ内に保存します。端末間同期・複数半荘管理・本場加算・流局・ダブロン・順位計算は今後追加します。</p>
+<section id="page-results" class="hidden">
+<div class="card"><h2>半荘終了・結果入力</h2><p class="muted">最終持ち点を確認すると、順位・精算結果を自動計算します。順位と精算結果はどちらも手動修正できます。</p>
+<div id="finalInputs"></div><button id="calcFinal" class="primary" style="width:100%;margin-top:10px">順位・精算結果を計算</button></div>
+<div class="card hidden" id="finalReview"><h2>精算結果の確認・修正</h2><div id="finalRows"></div><div class="notice">自動計算値と修正値を保持します。修正後の順位・精算結果が正式な成績として保存されます。</div><button id="saveFinal" class="primary" style="width:100%;margin-top:10px">この半荘を保存</button></div>
+</section>
+<section id="page-stats" class="hidden">
+<div class="card"><h2>成績の集計</h2><label>集計範囲<select id="statsScope"><option value="all">全体</option><option value="season">シーズン</option><option value="day">開催日</option></select></label>
+<div id="seasonSelectWrap" class="hidden"><label>シーズン<select id="statsSeason"></select></label></div>
+<div id="daySelectWrap" class="hidden"><label>開催日<select id="statsDay"></select></label></div><div id="statsOutput"></div></div>
+</section>
+<section id="page-history" class="hidden"><div class="card"><h2>記録履歴</h2><div id="historyList"></div><button id="undo" class="danger" style="width:100%;margin-top:10px">直前の点数移動を取り消す</button></div></section>
+<section id="page-settings" class="hidden">
+<div class="card"><h2>プレイヤー設定</h2><p class="muted">表示名と音声認識名を分けて管理します。</p><div id="nameInputs"></div><button id="saveNames" class="primary" style="width:100%;margin-top:9px">プレイヤー設定を保存</button></div>
+<div class="card"><h2>点数・順位点設定</h2><div class="grid"><label>持ち点<input id="startPoints" type="number"></label><label>返し点<input id="returnPoints" type="number"></label><label>1位ウマ<input id="uma1" type="number"></label><label>2位ウマ<input id="uma2" type="number"></label><label>3位ウマ<input id="uma3" type="number"></label><label>4位ウマ<input id="uma4" type="number"></label></div><p class="muted">オカは（返し点−持ち点）×4を自動計算し、1位に加算します。ウマは千点単位で入力します。</p><button id="saveRules" class="primary" style="width:100%">ルール設定を保存</button></div>
+<div class="card"><h2>シーズン管理</h2><p class="muted">開始日と終了日でシーズンを管理します。期間内の開催日・半荘を自動集計します。</p><div class="grid"><label>シーズン名<input id="seasonName" placeholder="第1シーズン"></label><label>開始日<input id="seasonStart" type="date"></label><label>終了日<input id="seasonEnd" type="date"></label></div><button id="addSeason" class="primary" style="width:100%;margin-top:8px">シーズンを追加</button><div id="seasonList"></div></div>
+<div class="card"><h2>データについて</h2><p class="muted">記録はこのブラウザ内に保存されます。別端末との同期はまだありません。既存の kmobile データを引き継ぐようにしています。</p><button id="exportData" style="width:100%">記録データをJSONで書き出す</button></div>
+</section>
+<p class="small">試作版 v2。保存先はこのiPhoneのブラウザ内（localStorage）です。正式運用前に、局進行・複数和了・チョンボ・特殊ルール等のテストが必要です。</p>
 </main>
 <script>
 (()=>{
-const $=id=>document.getElementById(id),defaults={names:["太郎","花子","次郎","三郎"],scores:[25000,25000,25000,25000],dealer:0,pot:0,hand:"東1局",honba:0,history:[]};
-let s;try{s={...defaults,...JSON.parse(localStorage.getItem("kmobile")||"{}")}}catch{s={...defaults}}
-let pending=null,rec=null,listening=false;
-const fmt=n=>Math.abs(n).toLocaleString("ja-JP")+"点",esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const defaults={names:["しろおかゆ","蝸牛","倫理","masao"],voiceNames:["シロオカユ","カタツムリ","リンリ","マサオ"],scores:[25000,25000,25000,25000],dealer:0,pot:0,hand:"東1局",honba:0,history:[],matches:[],seasons:[],rules:{start:25000,ret:30000,uma:[30,10,-10,-30]},gameDate:new Date().toISOString().slice(0,10),tenpai:[false,false,false,false]};
+let s;try{s={...defaults,...JSON.parse(localStorage.getItem("kmobile")||"{}")};s.rules={...defaults.rules,...(s.rules||{})};s.names=s.names||defaults.names;s.voiceNames=s.voiceNames||s.names.map((n,i)=>({"しろおかゆ":"シロオカユ","蝸牛":"カタツムリ","倫理":"リンリ","masao":"マサオ"}[n]||n));s.matches=s.matches||[];s.seasons=s.seasons||[];s.history=s.history||[];}catch{s={...defaults}}
+let pending=null,rec=null,listening=false,finalAuto=[];
+const fmt=n=>Math.round(n).toLocaleString("ja-JP")+"点",esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=x=>String(x).normalize("NFKC").replace(/[ぁ-ん]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s、。，,.・･]/g,"").toLowerCase();
 const rx=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function save(){localStorage.setItem("kmobile",JSON.stringify(s))}
-function render(){$("scores").innerHTML=s.names.map((n,i)=>`<div class="row"><span>${["東家","南家","西家","北家"][i]} ${esc(n)} ${i===s.dealer?'<span class="pill">親</span>':''}</span><b class="score">${fmt(s.scores[i])}</b></div>`).join("");$("pot").textContent=s.pot+"本";$("dealer").innerHTML=s.names.map((n,i)=>`<option value="${i}" ${i===s.dealer?"selected":""}>${esc(n)}</option>`).join("");$("hand").value=s.hand;$("honba").value=s.honba;$("nameInputs").innerHTML=s.names.map((n,i)=>`<label>${["東家","南家","西家","北家"][i]}<input data-name="${i}" value="${esc(n)}"></label>`).join("");$("historyList").innerHTML=s.history.length?s.history.slice().reverse().map(h=>`<div class="row"><div><b>${esc(h.label)}</b><div class="muted">${esc(h.speech||"手動")}</div></div></div>`).join(""):'<p class="muted">記録はありません。</p>';save()}
+function render(){
+ $("scores").innerHTML=s.names.map((n,i)=>`<div class="row"><span>${["東家","南家","西家","北家"][i]} ${esc(n)} ${i===s.dealer?'<span class="pill">親</span>':''}</span><b class="score">${fmt(s.scores[i])}</b></div>`).join("");
+ $("potNow").textContent=s.pot+"本";$("handNow").textContent=s.hand;$("dealerNow").textContent=s.names[s.dealer];$("honbaNow").textContent=s.honba;
+ $("gameDate").value=s.gameDate||defaults.gameDate;$("gameDateLabel").textContent=s.gameDate||"";
+ $("startDealer").innerHTML=s.names.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join("");$("startDealer").value=s.dealer;
+ $("dealerEdit").innerHTML=s.names.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join("");$("dealerEdit").value=s.dealer;
+ $("handEdit").value=s.hand;$("honbaEdit").value=s.honba;$("potEdit").value=s.pot;
+ $("tenpaiInputs").innerHTML=s.names.map((n,i)=>`<label>${esc(n)}<select data-tenpai="${i}"><option value="no">ノーテン</option><option value="yes">テンパイ</option></select></label>`).join("");
+ s.tenpai.forEach((v,i)=>{let e=document.querySelector(`[data-tenpai="${i}"]`);if(e)e.value=v?"yes":"no"});
+ $("nameInputs").innerHTML=s.names.map((n,i)=>`<div class="grid" style="margin:8px 0"><label>表示名<input data-name="${i}" value="${esc(n)}"></label><label>音声認識名<input data-voice="${i}" value="${esc(s.voiceNames[i]||n)}"></label></div>`).join("");
+ $("startPoints").value=s.rules.start;$("returnPoints").value=s.rules.ret;["uma1","uma2","uma3","uma4"].forEach((id,i)=>$(id).value=s.rules.uma[i]);
+ $("historyList").innerHTML=s.history.length?s.history.slice().reverse().map(h=>`<div class="row"><div><b>${esc(h.label)}</b><div class="small">${esc(h.speech||"手動")} · ${esc(h.date||"")}</div></div></div>`).join(""):'<p class="muted">記録はありません。</p>';
+ $("finalInputs").innerHTML=s.names.map((n,i)=>`<label style="margin:8px 0">${esc(n)}の最終持ち点<input type="number" data-finalscore="${i}" value="${s.scores[i]}"></label>`).join("");
+ $("seasonList").innerHTML=s.seasons.map((x,i)=>`<div class="row"><div><b>${esc(x.name)}</b><div class="small">${x.start} ～ ${x.end}</div></div><button data-del-season="${i}" class="danger">削除</button></div>`).join("");
+ $("statsSeason").innerHTML=s.seasons.map((x,i)=>`<option value="${i}">${esc(x.name)}</option>`).join("");
+ $("statsDay").innerHTML=[...new Set(s.matches.map(m=>m.date))].sort().map(d=>`<option>${d}</option>`).join("");
+ save();renderStats();
+}
+function propose(label,speech,deltas,potDelta=0,extra={}){let next=s.scores.slice();deltas.forEach(d=>next[d.i]+=d.v);let invalid=next.some(x=>x<0)||s.pot+potDelta<0;pending={label,speech,deltas,potDelta,next,extra};$("description").textContent=label;$("deltas").innerHTML=deltas.map(d=>`<div class="row"><span>${esc(s.names[d.i])}</span><b class="${d.v>=0?"good":"bad"}">${d.v>0?"+":"−"}${fmt(d.v)}</b></div>`).join("")+(potDelta?`<div class="row"><span>供託</span><b>${potDelta>0?"+":""}${potDelta}本</b></div>`:"");$("caution").textContent=invalid?"持ち点または供託が不足しています。":"この内容でよければ確定してください。";$("commit").disabled=invalid;$("confirm").classList.remove("hidden")}
+function findPlayer(raw){let t=norm(raw);let exact=[];s.voiceNames.forEach((n,i)=>{if(norm(n)===t)exact.push(i)});s.names.forEach((n,i)=>{if(norm(n)===t)exact.push(i)});return [...new Set(exact)]}
+function parse(){
+ let raw=$("transcript").value.trim();if(!raw)return;let t=raw.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[，,]/g,"").replace(/[。、]/g," ").replace(/\s+/g," ").trim(),m,p;
+ const names=s.names.map((n,i)=>({n:s.voiceNames[i]||n,i})).sort((a,b)=>b.n.length-a.n.length);
+ const matchName=(str)=>names.find(x=>norm(str).startsWith(norm(x.n)));
+ for(let w=0;w<4;w++)for(let l=0;l<4;l++)if(w!==l){let wn=s.voiceNames[w]||s.names[w],ln=s.voiceNames[l]||s.names[l];m=t.match(new RegExp("^"+rx(wn)+"\\s*"+rx(ln)+"から\\s*(\\d+)\\s*(?:点)?(?:ロン)?$","i"));if(m&&(p=+m[1])>0){propose(`${s.names[w]}のロン（${s.names[l]}から${fmt(p)}）`,raw,[{i:w,v:p},{i:l,v:-p}]);return}}
+ for(let w=0;w<4;w++){let wn=s.voiceNames[w]||s.names[w];m=t.match(new RegExp("^"+rx(wn)+"\\s*(\\d+)\\s*オール$","i"));if(m&&(p=+m[1])>0){propose(`${s.names[w]}のツモ（${fmt(p)}オール）`,raw,s.names.map((_,i)=>({i,v:i===w?3*p:-p})));return}}
+ for(let w=0;w<4;w++){let wn=s.voiceNames[w]||s.names[w];m=t.match(new RegExp("^"+rx(wn)+"\\s*(\\d+)\\s*[-・･]\\s*(\\d+)$","i"));if(m){let lo=+m[1],hi=+m[2];if(w===s.dealer){$("speechInfo").textContent="親ツモは「4000オール」の形式で申告してください。";return}if(lo>0&&hi>=lo){propose(`${s.names[w]}のツモ（${lo}・${hi}）`,raw,s.names.map((_,i)=>({i,v:i===w?2*lo+hi:i===s.dealer?-hi:-lo})));return}}}
+ for(let w=0;w<4;w++){let wn=s.voiceNames[w]||s.names[w];m=t.match(new RegExp("^"+rx(wn)+"\\s*(?:リーチ\\s*(\\d+)|(\\d+)\\s*リーチ)$","i"));if(m&&(p=+(m[1]||m[2]))===1000){propose(`${s.names[w]}のリーチ`,raw,[{i:w,v:-1000}],1);return}}
+ for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b){let an=s.voiceNames[a]||s.names[a],bn=s.voiceNames[b]||s.names[b];m=t.match(new RegExp("^"+rx(an)+"から"+rx(bn)+"(?:へ|に)?\\s*(\\d+)\\s*(?:点)?(?:移動)?$","i"));if(m&&(p=+m[1])>0){propose(`${s.names[a]}から${s.names[b]}へ${fmt(p)}移動`,raw,[{i:a,v:-p},{i:b,v:p}]);return}}
+ $("description").textContent="発声内容を解析できませんでした。";$("deltas").innerHTML="";$("caution").textContent="音声認識名・発声形式を確認してください。曖昧な認識は確定せず、文章を編集してください。";$("commit").disabled=true;$("confirm").classList.remove("hidden");pending=null
+}
 function stop(){if(rec)try{rec.stop()}catch{}listening=false;$("mic").classList.remove("active");$("mic").textContent="🎙";$("stop").disabled=true;$("status").textContent="待機中";$("micLabel").textContent="音声入力を停止しました"}
-function propose(label,speech,deltas,potDelta=0){let next=s.scores.slice();deltas.forEach(d=>next[d.i]+=d.v);let invalid=next.some(x=>x<0)||s.pot+potDelta<0;pending={label,speech,deltas,potDelta,next};$("description").textContent=label;$("deltas").innerHTML=deltas.map(d=>`<div class="row"><span>${esc(s.names[d.i])}</span><b class="${d.v>=0?"good":"bad"}">${d.v>0?"+":"−"}${fmt(d.v)}</b></div>`).join("")+(potDelta?`<div class="row"><span>供託</span><b>${potDelta>0?"+":""}${potDelta}本</b></div>`:"");$("caution").textContent=invalid?"持ち点または供託が不足しています。":"この内容でよければ確定してください。";$("commit").disabled=invalid;$("confirm").classList.remove("hidden")}
-function parse(){let raw=$("transcript").value.trim();if(!raw)return;let t=raw.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[，,]/g,"").replace(/[。、]/g," ").replace(/\s+/g," ").trim(),m,p;
-for(let w=0;w<4;w++)for(let l=0;l<4;l++)if(w!==l){m=t.match(new RegExp("^"+rx(s.names[w])+"\\s*"+rx(s.names[l])+"から\\s*(\\d+)\\s*(?:点)?(?:ロン)?$"));if(m&&(p=+m[1])>0){propose(`${s.names[w]}のロン（${s.names[l]}から${fmt(p)}）`,raw,[{i:w,v:p},{i:l,v:-p}]);return}}
-for(let w=0;w<4;w++){m=t.match(new RegExp("^"+rx(s.names[w])+"\\s*(\\d+)\\s*オール$"));if(m&&(p=+m[1])>0){propose(`${s.names[w]}のツモ（${fmt(p)}オール）`,raw,s.names.map((_,i)=>({i,v:i===w?3*p:-p})));return}}
-for(let w=0;w<4;w++){m=t.match(new RegExp("^"+rx(s.names[w])+"\\s*(\\d+)\\s*[-・･]\\s*(\\d+)$"));if(m){let lo=+m[1],hi=+m[2];if(w===s.dealer){$("speechInfo").textContent="親ツモは「4000オール」の形式で申告してください。";return}if(lo>0&&hi>=lo){propose(`${s.names[w]}のツモ（${lo}・${hi}）`,raw,s.names.map((_,i)=>({i,v:i===w?2*lo+hi:i===s.dealer?-hi:-lo})));return}}}
-for(let w=0;w<4;w++){m=t.match(new RegExp("^"+rx(s.names[w])+"\\s*(?:リーチ\\s*(\\d+)|(\\d+)\\s*リーチ)$"));if(m&&(p=+(m[1]||m[2]))===1000){propose(`${s.names[w]}のリーチ` ,raw,[{i:w,v:-1000}],1);return}}
-for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b){m=t.match(new RegExp("^"+rx(s.names[a])+"から"+rx(s.names[b])+"(?:へ|に)?\\s*(\\d+)\\s*(?:点)?(?:移動)?$"));if(m&&(p=+m[1])>0){propose(`${s.names[a]}から${s.names[b]}へ${fmt(p)}移動`,raw,[{i:a,v:-p},{i:b,v:p}]);return}}
-$("description").textContent="発声内容を解析できませんでした。";$("deltas").innerHTML="";$("caution").textContent="例：「太郎、4000オール」「花子、2000・4000」「太郎、花子から7700」「太郎、リーチ1000」";$("commit").disabled=true;$("confirm").classList.remove("hidden");pending=null}
-$("mic").onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("speechInfo").textContent="このSafariではWeb Speech APIが利用できない可能性があります。文章欄への入力は利用できます。";return}if(listening){stop();return}try{rec=new SR();rec.lang="ja-JP";rec.continuous=true;rec.interimResults=true;let final="";rec.onstart=()=>{listening=true;$("mic").classList.add("active");$("mic").textContent="■";$("stop").disabled=false;$("status").textContent="聞き取り中";$("micLabel").textContent="聞き取り中…"};rec.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)final+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript}$("transcript").value=final+interim};rec.onerror=e=>$("speechInfo").textContent="音声認識エラー："+e.error+"。マイク許可・ネットワークを確認してください。";rec.onend=()=>{if(listening)stop()};rec.start()}catch(e){$("speechInfo").textContent="音声認識を開始できません。マイク権限を確認してください。"}};
-$("stop").onclick=stop;$("clear").onclick=()=>{$("transcript").value="";$("confirm").classList.add("hidden");pending=null};$("analyze").onclick=()=>{stop();parse()};
-$("commit").onclick=()=>{if(!pending)return;s.history.push({label:pending.label,speech:pending.speech,before:{scores:s.scores.slice(),pot:s.pot}});s.scores=pending.next;s.pot+=pending.potDelta;pending=null;$("confirm").classList.add("hidden");$("transcript").value="";$("status").textContent="反映済み";render()};
-$("cancel").onclick=()=>{$("confirm").classList.add("hidden");pending=null};$("undo").onclick=()=>{if(!s.history.length)return;let h=s.history.pop();s.scores=h.before.scores;s.pot=h.before.pot;render()};
-$("dealer").onchange=e=>{s.dealer=+e.target.value;render()};$("hand").onchange=e=>{s.hand=e.target.value;save()};$("honba").onchange=e=>{s.honba=Math.max(0,+e.target.value||0);save()};
-$("riichi").onclick=()=>{let a=prompt("リーチした人の番号\n"+s.names.map((n,i)=>`${i+1}. ${n}`).join("\n")),i=+a-1;if(i<0||i>3||!Number.isInteger(i))return;propose(s.names[i]+"がリーチ","手動操作",[{i,v:-1000}],1)};
-$("collect").onclick=()=>{if(!s.pot)return alert("供託はありません");let a=prompt("供託を受け取る人の番号\n"+s.names.map((n,i)=>`${i+1}. ${n}`).join("\n")),i=+a-1;if(i<0||i>3||!Number.isInteger(i))return;propose(s.names[i]+"が供託を獲得","手動操作",[{i,v:s.pot*1000}],-s.pot)};
-$("saveNames").onclick=()=>{let n=[...document.querySelectorAll("[data-name]")].map(x=>x.value.trim());if(n.some(x=>!x)||new Set(n).size!==4)return alert("異なる名前を4人分入力してください");s.names=n;render()};
-$("reset").onclick=()=>{if(!confirm("この半荘を初期化しますか？"))return;let p=Math.max(0,+$("startPoints").value||25000);s.scores=[p,p,p,p];s.pot=0;s.history=[];s.honba=0;s.hand="東1局";s.dealer=0;render()};
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("selected",x===b));["game","history","settings"].forEach(p=>$("page-"+p).classList.toggle("hidden",p!==b.dataset.page))});
-$("speechInfo").textContent=(window.SpeechRecognition||window.webkitSpeechRecognition)?"このブラウザは音声認識APIを公開しています。":"Safariのバージョンによっては音声認識APIが利用できません。手入力にも対応しています。";
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+function commitPending(){if(!pending)return;s.history.push({label:pending.label,speech:pending.speech,before:{scores:s.scores.slice(),pot:s.pot},date:s.gameDate});s.scores=pending.next;s.pot+=pending.potDelta;if(pending.extra?.tenpai){s.tenpai=pending.extra.tenpai}s.history[s.history.length-1].after=s.scores.slice();pending=null;$("confirm").classList.add("hidden");$("transcript").value="";$("status").textContent="反映済み";render()}
+function calcDraw(){let yes=[...document.querySelectorAll("[data-tenpai]")].map(x=>x.value==="yes");s.tenpai=yes;let n=yes.filter(Boolean).length;if(n===0||n===4){propose("流局（ノーテン罰符なし）","テンパイ状況入力",[],0,{tenpai:yes});return}let gain=3000/n,loss=3000/(4-n),ds=yes.map((v,i)=>({i,v:v?gain:-loss}));propose(`流局：テンパイ${n}人・ノーテン${4-n}人（3,000点方式）`,"テンパイ状況入力",ds,0,{tenpai:yes})}
+function calcFinal(){
+ let scores=[...document.querySelectorAll("[data-finalscore]")].map(x=>+x.value||0);if(scores.some(x=>x<0)){alert("最終持ち点を確認してください");return}
+ let sorted=scores.map((v,i)=>({i,v})).sort((a,b)=>b.v-a.v),rank=[0,0,0,0];sorted.forEach((x,k)=>rank[x.i]=k+1);
+ let base=scores.map((v,i)=>(v-s.rules.ret)/1000),uma=s.rules.uma.slice();let oka=(s.rules.ret-s.rules.start)*4/1000;
+ let pts=base.map((v,i)=>v+uma[rank[i]-1]+(rank[i]===1?oka:0));
+ finalAuto={scores,rank,pts};
+ $("finalRows").innerHTML=s.names.map((n,i)=>`<div class="card" style="margin:8px 0"><b>${esc(n)}</b><div class="grid3"><label>最終持ち点<input disabled value="${fmt(scores[i])}"></label><label>順位<select data-rank="${i}">${[1,2,3,4].map(x=>`<option value="${x}" ${rank[i]===x?"selected":""}>${x}位</option>`).join("")}</select></label><label>精算結果<input type="number" data-point="${i}" value="${pts[i].toFixed(1)}" step="0.1"></label></div><div class="small">自動計算：${pts[i].toFixed(1)}（千点）</div></div>`).join("");
+ $("finalReview").classList.remove("hidden");
+}
+function saveFinal(){
+ if(!finalAuto.scores){return}let ranks=[...document.querySelectorAll("[data-rank]")].map(x=>+x.value),points=[...document.querySelectorAll("[data-point]")].map(x=>+x.value||0);
+ if(new Set(ranks).size!==4){alert("順位は4人で重複しないようにしてください");return}
+ s.matches.push({date:s.gameDate,scores:finalAuto.scores,autoRank:finalAuto.rank,rank:ranks,autoPoints:finalAuto.pts,points,names:s.names.slice(),hands:s.history.length});
+ s.history.push({label:"半荘終了・成績保存",speech:"結果確認",date:s.gameDate,before:{scores:s.scores.slice(),pot:s.pot}});
+ s.scores=finalAuto.scores.slice();s.pot=0;s.hand="東1局";s.honba=0;s.dealer=0;finalAuto=[];
+ $("finalReview").classList.add("hidden");render();alert("半荘結果を保存しました。次の半荘を開始できます。")
+}
+function renderStats(){
+ let scope=$("statsScope")?.value||"all";$("seasonSelectWrap").classList.toggle("hidden",scope!=="season");$("daySelectWrap").classList.toggle("hidden",scope!=="day");
+ let matches=s.matches.slice();if(scope==="season"){let z=s.seasons[+$("statsSeason").value||0];if(z)matches=matches.filter(m=>m.date>=z.start&&m.date<=z.end)}if(scope==="day"){let d=$("statsDay").value;if(d)matches=matches.filter(m=>m.date===d)}
+ let html=`<p class="muted">${matches.length}半荘を集計</p><table><tr><th>プレイヤー</th><th>1位率</th><th>2位率</th><th>3位率</th><th>4位率</th></tr>`;
+ s.names.forEach((n,i)=>{let counts=[1,2,3,4].map(r=>matches.filter(m=>m.rank[i]===r).length);html+=`<tr><td>${esc(n)}</td>${counts.map(c=>`<td>${matches.length?(100*c/matches.length).toFixed(1):"0.0"}%</td>`).join("")}</tr>`});
+ html+="</table><p class='muted'>和了率・放銃率は局ごとの結果データを蓄積する機能を今後追加します。現段階では半荘順位率のみ集計します。</p>";$("statsOutput").innerHTML=html
+}
+$("mic").onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("speechInfo").textContent="このSafariではWeb Speech APIが利用できない可能性があります。文章欄へ手入力できます。";return}if(listening){stop();return}try{rec=new SR();rec.lang="ja-JP";rec.continuous=true;rec.interimResults=true;let final="";rec.onstart=()=>{listening=true;$("mic").classList.add("active");$("mic").textContent="■";$("stop").disabled=false;$("status").textContent="聞き取り中";$("micLabel").textContent="聞き取り中…"};rec.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)final+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript}$("transcript").value=final+interim};rec.onerror=e=>$("speechInfo").textContent="音声認識エラー："+e.error;rec.onend=()=>{if(listening)stop()};rec.start()}catch(e){$("speechInfo").textContent="音声認識を開始できません。マイク権限を確認してください。"}};
+$("stop").onclick=stop;$("clear").onclick=()=>{$("transcript").value="";$("confirm").classList.add("hidden");pending=null};$("analyze").onclick=()=>{stop();parse()};$("commit").onclick=commitPending;$("cancel").onclick=()=>{$("confirm").classList.add("hidden");pending=null};
+$("drawCalc").onclick=calcDraw;$("saveSituation").onclick=()=>{s.hand=$("handEdit").value;s.honba=Math.max(0,+$("honbaEdit").value||0);s.dealer=+$("dealerEdit").value;s.pot=Math.max(0,+$("potEdit").value||0);render()};
+$("gameDate").onchange=e=>{s.gameDate=e.target.value;render()};$("startDealer").onchange=e=>{s.dealer=+e.target.value;render()};
+$("calcFinal").onclick=calcFinal;$("saveFinal").onclick=saveFinal;
+$("saveNames").onclick=()=>{let ns=[...document.querySelectorAll("[data-name]")].map(x=>x.value.trim()),vs=[...document.querySelectorAll("[data-voice]")].map(x=>x.value.trim());if(ns.some(x=>!x)||new Set(ns).size!==4||vs.some(x=>!x)){alert("表示名・音声認識名を4人分入力してください。表示名は重複不可です");return}s.names=ns;s.voiceNames=vs;render()};
+$("saveRules").onclick=()=>{s.rules={start:+$("startPoints").value||25000,ret:+$("returnPoints").value||30000,uma:[+$("uma1").value||0,+$("uma2").value||0,+$("uma3").value||0,+$("uma4").value||0]};save();alert("ルール設定を保存しました")};
+$("addSeason").onclick=()=>{let name=$("seasonName").value.trim(),start=$("seasonStart").value,end=$("seasonEnd").value;if(!name||!start||!end||start>end){alert("シーズン名と正しい開始日・終了日を入力してください");return}s.seasons.push({name,start,end});$("seasonName").value="";render()};
+$("seasonList").onclick=e=>{let b=e.target.closest("[data-del-season]");if(b&&confirm("このシーズン設定を削除しますか？")){s.seasons.splice(+b.dataset.delSeason,1);render()}};
+$("statsScope").onchange=renderStats;$("statsSeason").onchange=renderStats;$("statsDay").onchange=renderStats;
+$("undo").onclick=()=>{if(!s.history.length)return;let h=s.history.pop();if(h.before){s.scores=h.before.scores;s.pot=h.before.pot;render()}};
+$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(s,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kenko-mahjong-data.json";a.click();URL.revokeObjectURL(a.href)};
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("selected",x===b));["game","results","stats","history","settings"].forEach(p=>$("page-"+p).classList.toggle("hidden",p!==b.dataset.page));if(b.dataset.page==="stats")renderStats()});
+$("speechInfo").textContent=(window.SpeechRecognition||window.webkitSpeechRecognition)?"このブラウザは音声認識APIを公開しています。":"音声認識が利用できない場合は文章欄に手入力してください。";
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 render();
 })();
 </script></body></html>
