@@ -60,18 +60,24 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;
 <div class="card"><h2>シーズン管理</h2><p class="muted">開始日と終了日でシーズンを管理します。期間内の開催日・半荘を自動集計します。</p><div class="grid"><label>シーズン名<input id="seasonName" placeholder="第1シーズン"></label><label>開始日<input id="seasonStart" type="date"></label><label>終了日<input id="seasonEnd" type="date"></label></div><button id="addSeason" class="primary" style="width:100%;margin-top:8px">シーズンを追加</button><div id="seasonList"></div></div>
 <div class="card"><h2>データについて</h2><p class="muted">記録はこのブラウザ内に保存されます。別端末との同期はまだありません。既存の kmobile データを引き継ぐようにしています。</p><button id="exportData" style="width:100%">記録データをJSONで書き出す</button></div>
 </section>
-<p class="small">試作版 v2。保存先はこのiPhoneのブラウザ内（localStorage）です。正式運用前に、局進行・複数和了・チョンボ・特殊ルール等のテストが必要です。</p>
+<p class="small">試作版 v2.2。保存先はこのiPhoneのブラウザ内（localStorage）です。正式運用前に、局進行・複数和了・チョンボ・特殊ルール等のテストが必要です。</p>
 </main>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const defaults={names:["しろおかゆ","蝸牛","倫理","masao"],voiceNames:["シロオカユ","カタツムリ","リンリ","マサオ"],scores:[25000,25000,25000,25000],dealer:0,pot:0,hand:"東1局",honba:0,history:[],matches:[],seasons:[],rules:{start:25000,ret:30000,uma:[30,10,-10,-30]},gameDate:new Date().toISOString().slice(0,10),tenpai:[false,false,false,false]};
-let s;try{s={...defaults,...JSON.parse(localStorage.getItem("kmobile")||"{}")};s.rules={...defaults.rules,...(s.rules||{})};s.names=s.names||defaults.names;s.voiceNames=s.voiceNames||s.names.map((n,i)=>({"しろおかゆ":"シロオカユ","蝸牛":"カタツムリ","倫理":"リンリ","masao":"マサオ"}[n]||n));s.matches=s.matches||[];s.seasons=s.seasons||[];s.history=s.history||[];}catch{s={...defaults}}
+const defaults={names:["しろおかゆ","蝸牛","倫理","masao"],voiceNames:["シロオカユ","カタツムリ","リンリ","マサオ"],voiceAliases:["白粥","","","正雄"],scores:[25000,25000,25000,25000],dealer:0,pot:0,hand:"東1局",honba:0,history:[],matches:[],seasons:[],rules:{start:25000,ret:30000,uma:[30,10,-10,-30]},gameDate:new Date().toISOString().slice(0,10),tenpai:[false,false,false,false]};
+let s;try{s={...defaults,...JSON.parse(localStorage.getItem("kmobile")||"{}")};s.rules={...defaults.rules,...(s.rules||{})};s.names=s.names||defaults.names;s.voiceNames=s.voiceNames||s.names.map((n,i)=>({"しろおかゆ":"シロオカユ","蝸牛":"カタツムリ","倫理":"リンリ","masao":"マサオ"}[n]||n));s.voiceAliases=s.voiceAliases||["白粥","","","正雄"];s.voiceAliases=[...s.voiceAliases];while(s.voiceAliases.length<4)s.voiceAliases.push("");const masaoIndex=s.names.findIndex((n,i)=>n==="masao"||(s.voiceNames||[])[i]==="マサオ");if(masaoIndex>=0&&!String(s.voiceAliases[masaoIndex]||"").split(/[、,，;；]/).map(x=>x.trim()).includes("正雄")){s.voiceAliases[masaoIndex]=[s.voiceAliases[masaoIndex],"正雄"].filter(Boolean).join(",");}s.matches=s.matches||[];s.seasons=s.seasons||[];s.history=s.history||[];}catch{s={...defaults}}
 let pending=null,rec=null,listening=false,finalAuto=[];
 const fmt=n=>Math.round(n).toLocaleString("ja-JP")+"点",esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=x=>String(x).normalize("NFKC").replace(/[ぁ-ん]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s、。，,.・･]/g,"").toLowerCase();
 const rx=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function save(){localStorage.setItem("kmobile",JSON.stringify(s))}
+function voiceForms(i){
+ const main=s.voiceNames[i]||s.names[i];
+ const aliases=String((s.voiceAliases||[])[i]||"").split(/[、,，;；]/).map(x=>x.trim()).filter(Boolean);
+ return [...new Set([main,...aliases,s.names[i]].map(x=>norm(x)).filter(Boolean))].sort((a,b)=>b.length-a.length);
+}
+function namePattern(i){return "(?:"+voiceForms(i).map(rx).join("|")+")"}
 function render(){
  $("scores").innerHTML=s.names.map((n,i)=>`<div class="row"><span>${["東家","南家","西家","北家"][i]} ${esc(n)} ${i===s.dealer?'<span class="pill">親</span>':''}</span><b class="score">${fmt(s.scores[i])}</b></div>`).join("");
  $("potNow").textContent=s.pot+"本";$("handNow").textContent=s.hand;$("dealerNow").textContent=s.names[s.dealer];$("honbaNow").textContent=s.honba;
@@ -81,7 +87,7 @@ function render(){
  $("handEdit").value=s.hand;$("honbaEdit").value=s.honba;$("potEdit").value=s.pot;
  $("tenpaiInputs").innerHTML=s.names.map((n,i)=>`<label>${esc(n)}<select data-tenpai="${i}"><option value="no">ノーテン</option><option value="yes">テンパイ</option></select></label>`).join("");
  s.tenpai.forEach((v,i)=>{let e=document.querySelector(`[data-tenpai="${i}"]`);if(e)e.value=v?"yes":"no"});
- $("nameInputs").innerHTML=s.names.map((n,i)=>`<div class="grid" style="margin:8px 0"><label>表示名<input data-name="${i}" value="${esc(n)}"></label><label>音声認識名<input data-voice="${i}" value="${esc(s.voiceNames[i]||n)}"></label></div>`).join("");
+ $("nameInputs").innerHTML=s.names.map((n,i)=>`<div class="card" style="margin:8px 0;padding:10px"><div class="grid"><label>表示名<input data-name="${i}" value="${esc(n)}"></label><label>音声認識名<input data-voice="${i}" value="${esc(s.voiceNames[i]||n)}"></label></div><label style="margin-top:7px">音声認識の別表記（カンマ区切り）<input data-alias="${i}" value="${esc(s.voiceAliases[i]||"")}" placeholder="例：白粥"></label></div>`).join("");
  $("startPoints").value=s.rules.start;$("returnPoints").value=s.rules.ret;["uma1","uma2","uma3","uma4"].forEach((id,i)=>$(id).value=s.rules.uma[i]);
  $("historyList").innerHTML=s.history.length?s.history.slice().reverse().map(h=>`<div class="row"><div><b>${esc(h.label)}</b><div class="small">${esc(h.speech||"手動")} · ${esc(h.date||"")}</div></div></div>`).join(""):'<p class="muted">記録はありません。</p>';
  $("finalInputs").innerHTML=s.names.map((n,i)=>`<label style="margin:8px 0">${esc(n)}の最終持ち点<input type="number" data-finalscore="${i}" value="${s.scores[i]}"></label>`).join("");
@@ -96,11 +102,11 @@ function parse(){
  let raw=$("transcript").value.trim();if(!raw)return;let t=raw.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[，,]/g,"").replace(/[。、]/g," ").replace(/\s+/g," ").trim(),m,p;
  const names=s.names.map((n,i)=>({n:s.voiceNames[i]||n,i})).sort((a,b)=>b.n.length-a.n.length);
  const matchName=(str)=>names.find(x=>norm(str).startsWith(norm(x.n)));
- for(let w=0;w<4;w++)for(let l=0;l<4;l++)if(w!==l){let wn=s.voiceNames[w]||s.names[w],ln=s.voiceNames[l]||s.names[l];m=t.match(new RegExp("^"+rx(wn)+"\\s*"+rx(ln)+"から\\s*(\\d+)\\s*(?:点)?(?:ロン)?$","i"));if(m&&(p=+m[1])>0){propose(`${s.names[w]}のロン（${s.names[l]}から${fmt(p)}）`,raw,[{i:w,v:p},{i:l,v:-p}]);return}}
- for(let w=0;w<4;w++){let wn=s.voiceNames[w]||s.names[w];m=t.match(new RegExp("^"+rx(wn)+"\\s*(\\d+)\\s*オール$","i"));if(m&&(p=+m[1])>0){propose(`${s.names[w]}のツモ（${fmt(p)}オール）`,raw,s.names.map((_,i)=>({i,v:i===w?3*p:-p})));return}}
- for(let w=0;w<4;w++){let wn=s.voiceNames[w]||s.names[w];m=t.match(new RegExp("^"+rx(wn)+"\\s*(\\d+)\\s*[-・･]\\s*(\\d+)$","i"));if(m){let lo=+m[1],hi=+m[2];if(w===s.dealer){$("speechInfo").textContent="親ツモは「4000オール」の形式で申告してください。";return}if(lo>0&&hi>=lo){propose(`${s.names[w]}のツモ（${lo}・${hi}）`,raw,s.names.map((_,i)=>({i,v:i===w?2*lo+hi:i===s.dealer?-hi:-lo})));return}}}
- for(let w=0;w<4;w++){let wn=s.voiceNames[w]||s.names[w];m=t.match(new RegExp("^"+rx(wn)+"\\s*(?:リーチ\\s*(\\d+)|(\\d+)\\s*リーチ)$","i"));if(m&&(p=+(m[1]||m[2]))===1000){propose(`${s.names[w]}のリーチ`,raw,[{i:w,v:-1000}],1);return}}
- for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b){let an=s.voiceNames[a]||s.names[a],bn=s.voiceNames[b]||s.names[b];m=t.match(new RegExp("^"+rx(an)+"から"+rx(bn)+"(?:へ|に)?\\s*(\\d+)\\s*(?:点)?(?:移動)?$","i"));if(m&&(p=+m[1])>0){propose(`${s.names[a]}から${s.names[b]}へ${fmt(p)}移動`,raw,[{i:a,v:-p},{i:b,v:p}]);return}}
+ for(let w=0;w<4;w++)for(let l=0;l<4;l++)if(w!==l){m=t.match(new RegExp("^"+namePattern(w)+"\\s*"+namePattern(l)+"から\\s*(\\d+)\\s*(?:点)?(?:ロン)?$","i"));if(m&&(p=+m[1])>0){propose(`${s.names[w]}のロン（${s.names[l]}から${fmt(p)}）`,raw,[{i:w,v:p},{i:l,v:-p}]);return}}
+ for(let w=0;w<4;w++){m=t.match(new RegExp("^"+namePattern(w)+"\\s*(\\d+)\\s*オール$","i"));if(m&&(p=+m[1])>0){propose(`${s.names[w]}のツモ（${fmt(p)}オール）`,raw,s.names.map((_,i)=>({i,v:i===w?3*p:-p})));return}}
+ for(let w=0;w<4;w++){m=t.match(new RegExp("^"+namePattern(w)+"\\s*(\\d+)\\s*[-・･]\\s*(\\d+)$","i"));if(m){let lo=+m[1],hi=+m[2];if(w===s.dealer){$("speechInfo").textContent="親ツモは「4000オール」の形式で申告してください。";return}if(lo>0&&hi>=lo){propose(`${s.names[w]}のツモ（${lo}・${hi}）`,raw,s.names.map((_,i)=>({i,v:i===w?2*lo+hi:i===s.dealer?-hi:-lo})));return}}}
+ for(let w=0;w<4;w++){m=t.match(new RegExp("^"+namePattern(w)+"\\s*(?:リーチ\\s*(\\d+)|(\\d+)\\s*リーチ)$","i"));if(m&&(p=+(m[1]||m[2]))===1000){propose(`${s.names[w]}のリーチ`,raw,[{i:w,v:-1000}],1);return}}
+ for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b){m=t.match(new RegExp("^"+namePattern(a)+"から"+namePattern(b)+"(?:へ|に)?\\s*(\\d+)\\s*(?:点)?(?:移動)?$","i"));if(m&&(p=+m[1])>0){propose(`${s.names[a]}から${s.names[b]}へ${fmt(p)}移動`,raw,[{i:a,v:-p},{i:b,v:p}]);return}}
  $("description").textContent="発声内容を解析できませんでした。";$("deltas").innerHTML="";$("caution").textContent="音声認識名・発声形式を確認してください。曖昧な認識は確定せず、文章を編集してください。";$("commit").disabled=true;$("confirm").classList.remove("hidden");pending=null
 }
 function stop(){if(rec)try{rec.stop()}catch{}listening=false;$("mic").classList.remove("active");$("mic").textContent="🎙";$("stop").disabled=true;$("status").textContent="待機中";$("micLabel").textContent="音声入力を停止しました"}
@@ -135,7 +141,7 @@ $("stop").onclick=stop;$("clear").onclick=()=>{$("transcript").value="";$("confi
 $("drawCalc").onclick=calcDraw;$("saveSituation").onclick=()=>{s.hand=$("handEdit").value;s.honba=Math.max(0,+$("honbaEdit").value||0);s.dealer=+$("dealerEdit").value;s.pot=Math.max(0,+$("potEdit").value||0);render()};
 $("gameDate").onchange=e=>{s.gameDate=e.target.value;render()};$("startDealer").onchange=e=>{s.dealer=+e.target.value;render()};
 $("calcFinal").onclick=calcFinal;$("saveFinal").onclick=saveFinal;
-$("saveNames").onclick=()=>{let ns=[...document.querySelectorAll("[data-name]")].map(x=>x.value.trim()),vs=[...document.querySelectorAll("[data-voice]")].map(x=>x.value.trim());if(ns.some(x=>!x)||new Set(ns).size!==4||vs.some(x=>!x)){alert("表示名・音声認識名を4人分入力してください。表示名は重複不可です");return}s.names=ns;s.voiceNames=vs;render()};
+$("saveNames").onclick=()=>{let ns=[...document.querySelectorAll("[data-name]")].map(x=>x.value.trim()),vs=[...document.querySelectorAll("[data-voice]")].map(x=>x.value.trim()),als=[...document.querySelectorAll("[data-alias]")].map(x=>x.value.trim());if(ns.some(x=>!x)||new Set(ns).size!==4||vs.some(x=>!x)){alert("表示名・音声認識名を4人分入力してください。表示名は重複不可です");return}s.names=ns;s.voiceNames=vs;s.voiceAliases=als;render()};
 $("saveRules").onclick=()=>{s.rules={start:+$("startPoints").value||25000,ret:+$("returnPoints").value||30000,uma:[+$("uma1").value||0,+$("uma2").value||0,+$("uma3").value||0,+$("uma4").value||0]};save();alert("ルール設定を保存しました")};
 $("addSeason").onclick=()=>{let name=$("seasonName").value.trim(),start=$("seasonStart").value,end=$("seasonEnd").value;if(!name||!start||!end||start>end){alert("シーズン名と正しい開始日・終了日を入力してください");return}s.seasons.push({name,start,end});$("seasonName").value="";render()};
 $("seasonList").onclick=e=>{let b=e.target.closest("[data-del-season]");if(b&&confirm("このシーズン設定を削除しますか？")){s.seasons.splice(+b.dataset.delSeason,1);render()}};
